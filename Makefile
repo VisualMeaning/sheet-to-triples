@@ -1,30 +1,32 @@
-.PHONY: test lint fix check coverage install all
+.PHONY: test lint fix check coverage install lock all
 
 DIR = sheet_to_triples/
 
+RUN = uv run --locked
+
 all: install check
 
-poetry.lock: pyproject.toml
-	poetry lock && touch poetry.lock -r pyproject.toml
+lock:
+	uv lock
 
-install: poetry.lock
-	poetry install
+install:
+	uv sync --locked
 
 check: lint test
 
 test:
-	poetry run python -m unittest discover .
+	$(RUN) python -m unittest discover .
 
 lint:
-	poetry run python -m ruff $(DIR)
+	$(RUN) python -m ruff check $(DIR)
 
 fix:
-	poetry run python -m ruff $(DIR) --fix
+	$(RUN) python -m ruff check $(DIR) --fix
 
 LIB := $(shell find $(DIR) -name "*.py")
 
 .coverage: $(LIB)
-	poetry run coverage run --source . -m unittest discover .
+	$(RUN) coverage run --source . -m unittest discover .
 
 coverage: .coverage
-	poetry run coverage report -m
+	$(RUN) coverage report -m

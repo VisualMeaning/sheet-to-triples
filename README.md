@@ -27,20 +27,19 @@ What the code in this repo actually does!
 
 ### prerequisites
 
-> [!NOTE]
-> Poetry 2 [introduced breaking changes](https://github.com/python-poetry/poetry/issues/9136) that are not backwards compatible with Poetry 1. The pyproject.toml is compatible with Poetry 2 only - this is installed by default using the below instructions, but if you are using an already-installed copy of Poetry you should make sure to upgrade it to version 2.
+- Install uv https://docs.astral.sh/uv/getting-started/installation/
 
-- Install poetry https://python-poetry.org/docs/#installation
+- The repository is set up so it can be installed as a dependency of other repos or run directly. When run directly with `uv run --locked`, it will automatically create an isolated python environment and resolve dependencies. The package itself is not installed into it, but is picked up from the repo root. So always run from this directory. From elsewhere, or from another tool, have uv change into it first (relative path arguments then resolve against this directory):
 
-- Run the following command to set up the dependencies
+      $ uv run --locked --directory path/to/sheet-to-triples python -m sheet_to_triples --help
 
-      $ make install
+  or, with the working directory set to this checkout, get the interpreter via `uv run --locked which python3` (which also syncs the environment dependencies) and run `<python> -m sheet_to_triples ...`.
 
 ### Command
 
 The tool can be used as such:
 
-    $ poetry run python -m sheet_to_triples --model Model.json --book Markers.xlsx \
+    $ uv run --locked python -m sheet_to_triples --model Model.json --book Markers.xlsx \
       --model-out New.json --verbose t_one t_two
 
 Here the command takes inputs `Model.json` and `Markers.xlsx` then applies two named transforms `t_one` and `t_two` and produces an updated output `New.json` model.
@@ -49,11 +48,11 @@ For expediency, this is closely matched to immediate Visual Meaning needs. For i
 
 See help for more:
 
-    $ poetry run python -m sheet_to_triples --help
+    $ uv run --locked python -m sheet_to_triples --help
 
 Because seeing a model in Turtle format turned out to be useful, can get that by just not supplying a transform:
 
-    $ poetry run python -m sheet_to_triples --model eco_five.json --verbose
+    $ uv run --locked python -m sheet_to_triples --model eco_five.json --verbose
 
 Would be nice to just have an 'identity' transform, but the lack of clarity between appending to the model vs replacing it complicates what the command output should do.
 

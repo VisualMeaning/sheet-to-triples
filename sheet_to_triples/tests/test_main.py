@@ -130,8 +130,8 @@ class TestParseArgs(fake_filesystem_unittest.TestCase):
         args = main.parse_args(argv)
 
         expected = [
-            os.path.normpath('rootdir1/book.xlsx'),
             os.path.normpath('rootdir1/book.xls'),
+            os.path.normpath('rootdir1/book.xlsx'),
         ]
         self.assertEqual(args.book, expected)
 
