@@ -31,7 +31,7 @@ def _parse_book_path(path):
     st = os.stat(path)
     if stat.S_ISDIR(st.st_mode):
         for root, dirs, files in os.walk(path):
-            for filepath in filter(_is_book_path, files):
+            for filepath in sorted(filter(_is_book_path, files)):
                 yield os.path.join(root, filepath)
             return
     elif stat.S_ISREG(st.st_mode):
