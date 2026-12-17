@@ -43,13 +43,13 @@ def graph_identifier(kind, rank, name=None):
     parts = [kind, str(rank)]
     if name:
         parts.append(_graph_name(name))
-    return rdf.GRAPH[urllib.parse.quote('/'.join(parts), safe='/@')]
+    return rdf.VMGRAPH[urllib.parse.quote('/'.join(parts), safe='/@')]
 
 
 def graph_label(identifier):
     value = str(identifier)
-    if value.startswith(rdf.GRAPH):
-        return urllib.parse.unquote(value[len(rdf.GRAPH):])
+    if value.startswith(rdf.VMGRAPH):
+        return urllib.parse.unquote(value[len(rdf.VMGRAPH):])
     return value
 
 

@@ -105,7 +105,7 @@ def _aliasable(term):
 
 def _collect_aliases(graphs, report):
     # A higher ranked graph wins if one alias is given several canonical IRIs.
-    aliases = {}
+    aliases = dict()
     for graph in graphs:
         same = sorted(graph.subject_objects(OWL.sameAs), key=_pair_key)
         for canonical, alias in same:
@@ -120,7 +120,7 @@ def _renamer(aliases):
     Blank nodes are renamed apart so ones from different graphs never fuse,
     and when aliases are given, those terms are replaced by canonical ones.
     """
-    bnodes = {}
+    bnodes = dict()
 
     def rename(term):
         if isinstance(term, BNode):
@@ -141,7 +141,7 @@ def _group_unique(graph, rename, is_unique, skip, merged):
     It is a single iteration to append the non-unique predicate triples
     into the resulting container as well.
     """
-    by_key = {}
+    by_key = dict()
     for s, p, o in graph:
         if p == skip:
             continue
@@ -161,7 +161,7 @@ def _group_unique(graph, rename, is_unique, skip, merged):
 
 
 def _unique_checker(unique_predicates):
-    cache = {}
+    cache = dict()
 
     def is_unique(predicate):
         unique = cache.get(predicate)
@@ -219,9 +219,9 @@ def merge(ranked_graphs, unique_predicates, resolve_same=False, into=None):
     is_unique = _unique_checker(unique_predicates)
     skip = OWL.sameAs if resolve_same else None
 
-    kept = {}
-    dropped_keyed = []
-    conflicts_keyed = []
+    kept = dict()
+    dropped_keyed = list()
+    conflicts_keyed = list()
     # From highest rank down, so the first graph seen with a key wins
     for rank in reversed(range(len(graphs))):
         graph = graphs[rank].identifier

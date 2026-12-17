@@ -12,10 +12,9 @@ import rdflib.term
 
 
 VM = rdflib.Namespace('http://visual-meaning.com/rdf/')
-GRAPH = rdflib.Namespace('http://visual-meaning.com/rdf/graph/')
-VMHE = VM['HE/']
+VMGRAPH = rdflib.Namespace(VM['graph/'])
+VMHE = rdflib.Namespace(VM['HE/'])
 _ISSUES_PREFIX = VM['issues/']
-_USES_MAP_TILES = VM.usesMapTiles
 
 _GEO = (VM.atGeoPoint.toPython(), VM.atGeoPoly.toPython(), VM.name.toPython())
 
